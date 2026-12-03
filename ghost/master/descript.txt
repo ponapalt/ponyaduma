@@ -28,3 +28,6 @@ menu.foreground.font.color.b,225
 menu.background.alignment,leftbottom+repeat-x+repeat-y
 menu.foreground.alignment,leftbottom+repeat-x+repeat-y
 menu.sidebar.alignment,bottom
+
+metainfo,https://ponadocs.shillest.net/ponyaduma/.ukagaka/
+githubrepo,https://github.com/ponapalt/ponyaduma

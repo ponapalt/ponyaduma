@@ -1,0 +1,12 @@
+//meta info
+type,ghost
+name,ぽにゃづま
+uuid,LueUog16gPTzoWUj/Syaow==
+sakura.name,ぽにゃづま
+kero.name,連装蟲ゅう
+has_terms,0
+homeurl,https://ponadocs.shillest.net/ponyaduma/
+craftman,SSP BUGTRAQ
+craftmanurl,https://github.com/ponapalt/ponyaduma
+languages,ja
+tags,all-ages,female,animal-ears,non-human,comedy,timer,work-support,パロディ
