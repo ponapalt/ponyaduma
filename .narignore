@@ -33,9 +33,9 @@ ghost/master/yaya_variable.cfg
 /.narignore
 /.updateignore
 
-# metainfo for web applications (metainfo-standard) and the introduction page for GitHub Pages;
-# .github/scripts/build-site.ps1 publishes them on its own
-/.ukagaka/
+# the introduction page for GitHub Pages; .github/scripts/build-site.ps1 publishes it on its own
+# (.ukagaka/, the metainfo folder of metainfo-standard, is not excluded: the standard recommends shipping it
+# in the nar and in network updates)
 /site/
 
 # needed only by network updates (.updateignore includes it again)

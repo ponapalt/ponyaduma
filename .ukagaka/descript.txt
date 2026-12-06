@@ -8,5 +8,5 @@ has_terms,0
 homeurl,https://ponadocs.shillest.net/ponyaduma/
 craftman,SSP BUGTRAQ
 craftmanurl,https://github.com/ponapalt/ponyaduma
-languages,ja
+languages,Japanese
 tags,all-ages,female,animal-ears,non-human,comedy,timer,work-support,パロディ

@@ -383,7 +383,7 @@ EX ヘッダの設定（`ghost/master/aya_lilith_ex_config.dic`）:
 - リポジトリの Settings > Pages > Build and deployment > Source を「GitHub Actions」にしておくこと。
 - 手元でも `pwsh ./.github/scripts/build-site.ps1`（`-ListOnly` で一覧だけ）で同じものを `build/site` に作れる。
 - `delete.txt` は自動で作られない。配布から外したファイル（消したファイル、`.narignore` / `.updateignore` で除外に加えたファイル）は、手で `delete.txt` に足す（パスは `/` 区切り）。
-- metainfo（[metainfo-standard](https://github.com/ukatech/metainfo-standard)。Web アプリ向けのゴースト情報）は、ルートの `.ukagaka/`（`descript.txt`、`preview/sakura.png` と `kero.png`）。nar と更新ファイルには入れず（`.narignore`）、`build-site.ps1` が Pages の `https://ponadocs.shillest.net/ponyaduma/.ukagaka/` に出す。`ghost/master/descript.txt` の `metainfo` がこの URL を指し、`githubrepo` も書いてある。
+- metainfo（[metainfo-standard](https://github.com/ukatech/metainfo-standard)。Web アプリ向けのゴースト情報）は、ルートの `.ukagaka/`（`descript.txt`、`preview/sakura.png` と `kero.png`）。規格の推奨に従い、nar とネットワーク更新にも入れる（`.narignore` で除外しない）。Pages の `https://ponadocs.shillest.net/ponyaduma/.ukagaka/` には、更新ファイルとして `build-site.ps1` が置く（除外した場合に備え、`build-site.ps1` が `.ukagaka/` を出力にそのまま複製する処理も持つ）。`languages` は英語名（`Japanese`）で書く。旧 homeurl の凍結ファイルには入れない（上の「凍結したファイル」）。`ghost/master/descript.txt` の `metainfo` がこの URL を指し、`githubrepo` も書いてある。
   - UUID（`LueUog16gPTzoWUj/Syaow==`）は metainfo の URL の文字列の MD5 を base64 にしたもの。URL を 1 文字でも変えたら計算し直す。
   - `preview/` は `shell/master/surface0000.png`（`sakura.png`）と `surface0010.png`（`kero.png`）を手を加えずに複製したもの（作者の了承を得て、2026-12-03 に置いた）。シェルの画像を入れ替えたら、複製も入れ替える。アイコン（`icon.ico`）が無いので `icon.png` は置いていない。
   - 手順の詳細はスキルの `references/workflows/metainfo.md`。`.ukagaka/` は先頭が `.` のフォルダなので、`auto_deploy.yml` の `actions/upload-pages-artifact` は v3 のままにする（v4 は隠しファイルを含めない）。
