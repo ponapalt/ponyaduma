@@ -1,8 +1,8 @@
 charset,UTF-8
 name,ぽにゃづま
 type,ghost
-craftman,SSP BUGTRAQ
-craftmanw,ばぐとら研究所
+craftman,[SSPBT/GL10]SSP BUGTRAQ
+craftmanw,[SSPBT/GL10]ばぐとら研究所
 craftmanurl,https://github.com/ponapalt/ponyaduma
 homeurl,https://ponadocs.shillest.net/ponyaduma/
 sakura.name,ぽにゃづま
