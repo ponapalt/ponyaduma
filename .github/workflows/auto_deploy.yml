@@ -69,6 +69,26 @@ jobs:
         with:
           path: build/site
 
+      - name: check that every file in updates2.dau is deployed
+        # artifact.tar is what the step above made for the deployment (it leaves some files out, such as .github/). A file
+        # that is in updates2.dau but not deployed makes network updates fail (404), so stop here, before the deployment.
+        shell: bash
+        run: |
+          export LC_ALL=C
+          tar --quoting-style=literal -tf "$RUNNER_TEMP/artifact.tar" | sed 's|^\./||' | sort > "$RUNNER_TEMP/deployed.txt"
+          cd build/site
+          find . -name updates2.dau | sed 's|^\./||' | while IFS= read -r dau; do
+            cut -d $'\001' -f 1 "$dau" | sed "s|^|${dau%updates2.dau}|"
+          done | sort > "$RUNNER_TEMP/listed.txt"
+          test -s "$RUNNER_TEMP/listed.txt" || { echo '::error::no files are listed in updates2.dau'; exit 1; }
+          missing=$(comm -23 "$RUNNER_TEMP/listed.txt" "$RUNNER_TEMP/deployed.txt")
+          if [ -n "$missing" ]; then
+            echo '::error::files in updates2.dau are not deployed (exclude them in .updateignore)'
+            echo "$missing"
+            exit 1
+          fi
+          echo "OK: $(wc -l < "$RUNNER_TEMP/listed.txt") files"
+
   deploy:
     name: deploy to GitHub Pages
     needs: build
